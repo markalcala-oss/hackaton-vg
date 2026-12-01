@@ -9,6 +9,7 @@ services:
       - "${PORT:-${SERVER_PORT:-8080}}:8080"
     environment:
       SERVER_PORT: "8080"
+      # En nube, usar aquí la IP privada o el hostname del SQL Server accesible desde el backend.
       DB_HOST: sqlserver
       DB_PORT: "1433"
       DB_NAME: ${DB_NAME:-vg_ms_base}
