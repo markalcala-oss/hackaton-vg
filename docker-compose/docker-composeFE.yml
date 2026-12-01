@@ -1,0 +1,26 @@
+# Desde la raíz del proyecto:
+# docker compose -f docker-compose/docker-composeFE.yml up -d --build
+# docker compose -f docker-compose/docker-composeFE.yml down
+
+name: taller-automotriz-frontend
+
+services:
+  frontend:
+    image: taller-automotriz-frontend:latest
+    build:
+      context: ../hackaton
+      dockerfile: Dockerfile
+    container_name: taller-automotriz-frontend
+    ports:
+      - "4200:80"
+    environment:
+      # En la nube, define aquí la URL pública del backend (protocolo + IP/DNS + puerto), sin /api.
+      # Ejemplo: BACKEND_URL=http://203.0.113.10:8080
+      BACKEND_URL: "${BACKEND_URL:-http://host.docker.internal:8080}"
+      NGINX_ENVSUBST_FILTER: "^BACKEND_URL"
+
+    # Permite que el fallback local alcance un backend ejecutado en el host.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    restart: unless-stopped

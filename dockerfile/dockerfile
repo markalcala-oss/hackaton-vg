@@ -1,0 +1,66 @@
+# ==========================================
+# FRONTEND ANGULAR - COLEGIO SANTA RITA
+# Dockerfile Luis
+# ==========================================
+
+# STAGE 1: BUILD DE ANGULAR
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm ci
+
+COPY . .
+
+RUN npm run build -- --configuration production
+
+# Detectar automáticamente el index.html
+# y copiar los archivos compilados
+RUN mkdir -p /app/out && \
+    cp -r $(find /app/dist -name "index.html" | xargs -I {} dirname {})/. /app/out/
+
+
+# STAGE 2: SERVIDOR NGINX
+FROM nginx:alpine
+
+COPY --from=builder /app/out /usr/share/nginx/html
+
+# Configuración propia de Nginx
+COPY dockerfile-luis/nginx.conf /etc/nginx/templates/default.conf.template
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]
+
+
+# ==========================================
+# CONSTRUCCIÓN
+# ==========================================
+
+# 1. Construir la imagen Angular
+# docker build -t 61076263/frontend-colegio:v2 -f dockerfile-luis/Dockerfile .
+
+# 2. Subir la imagen a Docker Hub
+# docker push 61076263/frontend-colegio:v2
+
+# 3. Etiquetar como latest
+# docker tag 61076263/frontend-colegio:v2 61076263/frontend-colegio:latest
+
+# 4. Subir latest
+# docker push 61076263/frontend-colegio:latest
+
+
+# ==========================================
+# DESPLIEGUE
+# ==========================================
+
+# 1. Descargar la imagen actualizada
+# docker pull 61076263/frontend-colegio:v2
+
+# 2. Levantar el contenedor
+# docker compose -f docker-compose-local/compose.yaml up -d
+
+# 3. Detener y eliminar el contenedor
+# docker compose -f docker-compose-local/compose.yaml down
