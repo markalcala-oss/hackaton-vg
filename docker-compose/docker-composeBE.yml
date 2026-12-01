@@ -9,12 +9,13 @@ services:
       - "${PORT:-${SERVER_PORT:-8080}}:8080"
     environment:
       SERVER_PORT: "8080"
-      # En nube, usar aquí la IP privada o el hostname del SQL Server accesible desde el backend.
-      DB_HOST: sqlserver
-      DB_PORT: "1433"
+      # DB_HOST y DB_PORT se leen de .env.example: usa aquí la IP privada/hostname
+      # y el puerto del SQL Server accesible desde el backend.
+      DB_HOST: ${DB_HOST:-sqlserver}
+      DB_PORT: ${DB_PORT:-1433}
       DB_NAME: ${DB_NAME:-vg_ms_base}
       DB_USER: ${DB_USER:-${DB_USERNAME:-sa}}
-      DB_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en el archivo .env}
+      DB_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en .env.example}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:4200}
     depends_on:
       sqlserver:
