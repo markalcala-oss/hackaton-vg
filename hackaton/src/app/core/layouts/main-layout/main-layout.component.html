@@ -1,0 +1,25 @@
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" routerLink="/home" aria-label="Ir al inicio">
+      <span class="brand-mark">TA</span>
+      <span>Taller Automotriz<span class="brand-caption">Portal de gestión</span></span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <a routerLink="/home" routerLinkActive="active">⌂ <span>Inicio</span></a>
+      <a routerLink="/customers" routerLinkActive="active">◎ <span>Clientes</span></a>
+      <a routerLink="/vehicles" routerLinkActive="active">▱ <span>Vehículos</span></a>
+      <a routerLink="/catalog" routerLinkActive="active">◈ <span>Inventario</span></a>
+      <a routerLink="/orders" routerLinkActive="active">▤ <span>Órdenes</span></a>
+      <a routerLink="/files" routerLinkActive="active">⇅ <span>Archivos</span></a>
+    </nav>
+    <div class="sidebar-note">Clientes, inventario<br />y mantenimiento.</div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-title"><strong>TALLER AUTOMOTRIZ</strong><span>Administración de servicio</span></div>
+      <div class="user-badge"><span class="user-avatar">AD</span><span>Administrador</span></div>
+    </header>
+    <router-outlet></router-outlet>
+  </main>
+</div>
+<app-toast-notification></app-toast-notification>

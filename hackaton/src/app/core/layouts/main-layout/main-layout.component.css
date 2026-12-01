@@ -1,0 +1,27 @@
+:host { display: block; min-height: 100vh; }
+.shell { min-height: 100vh; }
+.sidebar { position: fixed; z-index: 5; inset: 0 auto 0 0; display: flex; width: 244px; flex-direction: column; padding: 22px 16px; color: white; background: #143b73; }
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 48px; color: white; font-size: 1.02rem; font-weight: 800; text-decoration: none; }
+.brand-mark { display: grid; width: 38px; height: 38px; place-items: center; color: #143b73; background: white; border-radius: 5px; font-size: .72rem; letter-spacing: -.06em; }
+.brand-caption { display: block; margin-top: 3px; color: #aab5c8; font-size: .68rem; font-weight: 500; }
+nav { display: grid; gap: 8px; }
+nav a { display: flex; align-items: center; gap: 14px; padding: 11px 13px; color: #e0e8f4; border-radius: 5px; font-size: .9rem; font-weight: 650; text-decoration: none; transition: background .15s ease, color .15s ease; }
+nav a:hover { color: white; background: rgb(255 255 255 / 12%); }
+nav a.active { color: #a52c3b; background: #f8e6e9; }
+.sidebar-note { margin-top: auto; padding: 14px; color: #aab5c8; border-top: 1px solid #34435d; font-size: .8rem; line-height: 1.6; }
+.main-content { min-height: 100vh; margin-left: 244px; background: #f4f5f7; }
+.topbar { position: sticky; z-index: 4; top: 0; display: flex; height: 58px; align-items: center; justify-content: space-between; padding: 0 clamp(18px, 4vw, 48px); background: white; border-bottom: 1px solid #e6e8ec; }
+.topbar-title { display: flex; align-items: baseline; gap: 10px; color: #173c70; font-size: .76rem; letter-spacing: .06em; }
+.topbar-title span { color: #838b98; font-size: .8rem; font-weight: 400; letter-spacing: 0; }
+.user-badge { display: flex; align-items: center; gap: 9px; color: #455065; font-size: .82rem; font-weight: 650; }
+.user-avatar { display: grid; width: 29px; height: 29px; place-items: center; color: white; background: #173c70; border-radius: 50%; font-size: .68rem; }
+@media (max-width: 700px) {
+  .sidebar { position: sticky; inset: 0 0 auto; width: 100%; padding: 10px 16px; }
+  .brand { margin: 0 0 10px; }
+  nav { grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  nav a { justify-content: center; gap: 8px; padding: 9px 5px; font-size: .82rem; }
+  .sidebar-note { display: none; }
+  .main-content { margin-left: 0; }
+  .topbar { position: static; height: 48px; padding: 0 16px; }
+  .topbar-title span { display: none; }
+}
